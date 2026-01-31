@@ -1,0 +1,44 @@
+import pandas as pd
+
+print("🧩 RUBIK'S CUBE SOLVE TIME INPUT")
+print("=" * 40)
+
+ 
+my_times = [
+    # FORMAT: [Session Number, Solve Time in seconds]
+    # Example: [1, 45.2] means Session 1, 45.2 seconds
+    [1, 33.94],
+    [1, 43.96],
+    [1, 33.02],
+    [1, 39.29],  
+    [1, 46.96],
+    [2, 37.5],
+    [2, 36.2],
+    [2, 40.1],
+    [2, 35.8],
+    [2, 34.6],
+    [3, 33.9],
+    [3, 32.4],
+    [3, 36.7],
+    [3, 31.8],
+    [3, 30.5],
+    # Add more sessions as needed...
+]
+
+# Convert my_times to DataFrame
+df = pd.DataFrame(your_times, columns=['Session', 'Solve_Time_Seconds'])
+print(f"\n✅ Using {len(df)} solves from your_times list")
+
+# Save to CSV
+df.to_csv('rubiks_real_times.csv', index=False)
+
+print("\n📊 MY DATA SUMMARY:")
+print(f"Total solves: {len(df)}")
+print(f"Number of sessions: {df['Session'].max()}")
+print(f"Average solve time: {df['Solve_Time_Seconds'].mean():.2f} seconds")
+print(f"Best time: {df['Solve_Time_Seconds'].min():.2f} seconds")
+print(f"Worst time: {df['Solve_Time_Seconds'].max():.2f} seconds")
+
+print("\n✅ Dataset saved: rubiks_real_times.csv")
+print("\n📋 First 10 rows of  data:")
+print(df.head(10))
